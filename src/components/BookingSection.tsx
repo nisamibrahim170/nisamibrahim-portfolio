@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from 'lucide-react';
 import { SITE } from '../lib/site';
 import type { BookingCategory, BookingPreset } from '../types';
@@ -143,20 +142,24 @@ export default function BookingSection({ preset }: BookingSectionProps) {
   };
 
  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
+  event.preventDefault(); // This must be first.
   const nextErrors = validate(form);
   setErrors(nextErrors);
   if (Object.keys(nextErrors).length > 0) return;
 
+  // Build the message with proper encoding
   const message = buildMessage(form);
-  const href = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  // Ensure the number is digits-only (remove any non-digit characters)
+  const cleanNumber = SITE.whatsappNumber.replace(/[^\d]/g, '');
+  // Use the official wa.me URL format
+  const href = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 
-  // Open WhatsApp in a new tab with all form data pre-filled
-  window.open(href, '_blank', 'noopener,noreferrer');
+  // Use window.location.href to trigger a direct navigation.
+  // This avoids popup blockers associated with window.open.
+  window.location.href = href;
 
   setSubmitted(form);
 };
-
   const whatsappHref = submitted
     ? `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(buildMessage(submitted))}`
     : '#';

@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from 'lucide-react';
 import { SITE } from '../lib/site';
 import type { BookingCategory, BookingPreset } from '../types';

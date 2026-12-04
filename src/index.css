@@ -9,6 +9,10 @@ html {
 
 body {
   @apply bg-white font-sans text-ink antialiased;
+
+}
+#nl-badge-frame {
+  display: none !important;
 }
 
 ::selection {

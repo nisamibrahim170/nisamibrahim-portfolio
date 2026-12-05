@@ -2,6 +2,7 @@
 import { useCallback, useState } from 'react';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
+import SmoothScroll from './components/SmoothScroll';
 import Hero from './components/Hero';
 import PortfolioSection from './components/PortfolioSection';
 import ServicesSection from './components/ServicesSection';
@@ -25,6 +26,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white font-sans text-ink">
+      <SmoothScroll />
       <ScrollProgress />
       <Navbar />
       <main>

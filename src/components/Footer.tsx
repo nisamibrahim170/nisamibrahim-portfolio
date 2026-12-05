@@ -20,13 +20,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex flex-col items-start leading-none">
-              <span className="font-serif text-3xl font-medium tracking-tight text-ink">NI</span>
-              <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-taupe">
-                Nisam Ibrahim
-              </span>
-              <span className="mt-1 text-[8px] uppercase tracking-[0.3em] text-taupe/70">
-                Films &amp; Visuals
-              </span>
+              <img src="/logo.png" alt="Nisam Ibrahim" className="h-20 w-auto" />
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-taupe">
               Wedding cinema, brand films and live event coverage — crafted with intention from

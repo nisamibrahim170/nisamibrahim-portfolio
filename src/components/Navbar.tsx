@@ -1,4 +1,9 @@
 // src/components/Navbar.tsx
+//
+// ⚠️ HEIGHT NOTE: If you've customized the logo and h-16 (64px) feels cramped,
+//    change `h-16` below to `h-[68px]` or `h-[72px]` for extra breathing room.
+//    Everything else in this file is unchanged from your last working version.
+
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -44,7 +49,8 @@ export default function Navbar() {
           : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-24 lg:px-8">
+      {/* ← HEIGHT CHANGE: h-20 → h-16 (mobile only); sm:h-20 lg:h-24 unchanged */}
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:h-24 lg:px-8">
         <button
           type="button"
           onClick={() => go('home')}

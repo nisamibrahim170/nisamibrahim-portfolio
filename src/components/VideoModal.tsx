@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, X } from 'lucide-react';
+import { startScroll, stopScroll } from '../lib/lenis';
 
 interface ModalMeta {
   label: string;
@@ -37,22 +38,24 @@ export default function VideoModal({
   style,
   onBookSimilar,
 }: VideoModalProps) {
-  useEffect(() => {
-    if (!open) return;
+useEffect(() => {
+  if (!open) return;
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') onClose();
+  };
 
-    document.addEventListener('keydown', onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', onKey);
+  const previous = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  stopScroll();
 
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [open, onClose]);
+  return () => {
+    document.removeEventListener('keydown', onKey);
+    document.body.style.overflow = previous;
+    startScroll();
+  };
+}, [open, onClose]);
 
   return (
     <AnimatePresence>

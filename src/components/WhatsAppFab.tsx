@@ -1,4 +1,3 @@
-// src/components/WhatsAppFab.tsx
 import { MessageCircle } from 'lucide-react';
 import { SITE } from '../lib/site';
 

@@ -87,42 +87,44 @@ export default function Hero({ onArrange }: HeroProps) {
               variants={itemVariants}
               className="text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 sm:text-[11px]"
             >
-              Nikah Films &nbsp;•&nbsp; Brand Reels &nbsp;•&nbsp; Live Events
+              Wedding Films &nbsp;•&nbsp; Brand Reels &nbsp;•&nbsp; Live Events
             </motion.p>
 
             <motion.h1
               variants={itemVariants}
-              className="mt-6 max-w-3xl font-serif text-[2.6rem] font-light leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="mt-6 max-w-3xl font-serif text-[2rem] font-light leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl sm:leading-[1.08]"
             >
-              Reels that hit. <br/>
-               Memories that stay.
+              Reels that hit. <br />
+              Memories that stay.
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="mt-7 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base"
+              className="mt-7 max-w-xl text-[13px] leading-relaxed text-white/80 sm:text-sm lg:text-base"
             >
-              17 years old, 20K+ strong on Instagram, four years behind the lens. <br/>Nisam Ibrahim
-              crafts scroll-stopping brand reels and soulful Nikah films — shot in cinematic 4K,
-              cut to land.
+              17 years old, 20K+ strong on Instagram, <br />
+              Weddings, brands, live events — shot in 4K.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-10 flex flex-wrap items-center gap-3">
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-10 sm:gap-3"
+            >
               <button
                 type="button"
                 onClick={onArrange}
-                className="inline-flex items-center gap-2 rounded-full bg-clay px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-150 hover:bg-clay-dark active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-clay px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-150 hover:bg-clay-dark active:scale-[0.97] sm:px-8 sm:py-4 sm:text-[11px]"
               >
                 Arrange a Service
               </button>
               <button
                 type="button"
                 onClick={() => setShowreelOpen(true)}
-                className="group inline-flex items-center gap-3 rounded-full border border-white/40 px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.97]"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/40 px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.97] sm:gap-3 sm:px-7 sm:py-4 sm:text-[11px]"
               >
-                <span className="relative flex h-3.5 w-3.5 items-center justify-center">
+                <span className="relative flex h-3 w-3 items-center justify-center sm:h-3.5 sm:w-3.5">
                   <span className="absolute inset-0 rounded-full bg-white/30 opacity-0 transition-opacity duration-200 group-hover:animate-ping group-hover:opacity-100" />
-                  <Play className="relative h-3.5 w-3.5 translate-x-[1px] fill-white" strokeWidth={0} />
+                  <Play className="relative h-3 w-3 translate-x-[1px] fill-white sm:h-3.5 sm:w-3.5" strokeWidth={0} />
                 </span>
                 Watch Featured Reel
               </button>
@@ -130,25 +132,24 @@ export default function Hero({ onArrange }: HeroProps) {
 
             <motion.div
               variants={itemVariants}
-              className="mt-14 flex w-full max-w-md items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
+              className="mt-9 flex w-full max-w-md items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-md sm:mt-14 sm:gap-4 sm:p-4"
             >
-              {/* Featured reel play button — flex centered, no absolute + translate conflict */}
               <button
                 type="button"
                 onClick={() => setShowreelOpen(true)}
                 aria-label="Play the featured reel"
-                className="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-white/20 transition-colors duration-200 hover:bg-clay"
+                className="group relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-white/20 transition-colors duration-200 hover:bg-clay sm:h-14 sm:w-14"
               >
                 <Play
-                  className="h-4 w-4 translate-x-[1px] fill-white text-white transition-transform duration-200 group-hover:scale-110"
+                  className="h-3.5 w-3.5 translate-x-[1px] fill-white text-white transition-transform duration-200 group-hover:scale-110 sm:h-4 sm:w-4"
                   strokeWidth={0}
                 />
               </button>
               <div className="min-w-0">
-                <p className="truncate text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-white sm:text-[11px]">
                   Featured Reel
                 </p>
-                <p className="mt-1 text-xs text-white/70">
+                <p className="mt-0.5 truncate text-[11px] text-white/70 sm:mt-1 sm:text-xs">
                   {showreel.title} &nbsp;·&nbsp; {showreel.duration}
                 </p>
               </div>

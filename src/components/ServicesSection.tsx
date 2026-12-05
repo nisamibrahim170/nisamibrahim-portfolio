@@ -1,20 +1,10 @@
 // src/components/ServicesSection.tsx
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { services } from '../data/portfolioData';
 import type { BookingCategory, ServicePackage } from '../types';
 import Reveal from './Reveal';
 
-/**
- * Drop your own photos in `public/images/services/` with these exact names:
- *   wedding-cinema.jpg
- *   brand-reels.jpg
- *   live-events.jpg
- *
- * If a local file is missing, the fallback remote URL is used so the card
- * never displays a broken image.
- */
 const FALLBACK_IMAGES: Record<string, string> = {
   'wedding-cinema':
     'https://images.pexels.com/photos/10364972/pexels-photo-10364972.jpeg?auto=compress&cs=tinysrgb&w=1200',
@@ -38,7 +28,7 @@ function ServiceCard({ service, index, onSelect }: ServiceCardProps) {
           src={`/images/services/${service.id}.jpg`}
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = FALLBACK_IMAGES[service.id];
+            e.currentTarget.src = FALLBACK_IMAGES[service.id] ?? '';
           }}
           alt={service.title}
           loading="lazy"
@@ -109,7 +99,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
   const [isCarousel, setIsCarousel] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Detect carousel breakpoint (mobile + tablet), same as portfolio
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
     const update = () => setIsCarousel(mq.matches);
@@ -118,7 +107,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  // Auto-advance carousel; pause on touch/drag, resume 7s after release
   useEffect(() => {
     if (!isCarousel) return;
     if (services.length <= 1) return;
@@ -134,7 +122,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
       const firstCard = container.querySelector<HTMLElement>('[data-card]');
       if (!firstCard) return;
 
-      const step = firstCard.offsetWidth + 20; // card width + gap-5
+      const step = firstCard.offsetWidth + 20;
       const maxScroll = container.scrollWidth - container.clientWidth;
       const nextLeft = container.scrollLeft + step;
 
@@ -145,7 +133,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
       }
     };
 
-    // 5s (slightly slower than portfolio's 4.2s — only 3 services, so give more time per card)
     const interval = setInterval(advance, 5000);
 
     const pause = () => {
@@ -195,7 +182,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           </div>
         </Reveal>
 
-        {/* Mobile + Tablet: swipeable auto-advancing carousel (matches portfolio) */}
         {isCarousel ? (
           <div className="-mx-4 mt-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide sm:-mx-6 sm:mt-10">
             <div
@@ -219,7 +205,6 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
             </div>
           </div>
         ) : (
-          /* Desktop: 3-column grid */
           <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3">
             {services.map((service, index) => (
               <Reveal key={service.id} delay={index * 0.1} direction="up">
